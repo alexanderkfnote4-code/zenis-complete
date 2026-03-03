@@ -1,0 +1,16 @@
+[Unit]
+Description=ZeNis WiFi Manager
+Before=zenis.service
+After=network-pre.target
+Wants=network-pre.target
+
+[Service]
+Type=simple
+User=root
+ExecStart=/usr/bin/python3 /opt/zenis/wifi_manager/wifi_manager.py
+Restart=on-failure
+RestartSec=5
+Environment=PYTHONUNBUFFERED=1
+
+[Install]
+WantedBy=multi-user.target
